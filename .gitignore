@@ -1,0 +1,11 @@
+# vystupy merani a skusok (snimky, vypisy behov) a produkty prekladu; binarku spravi amiga/build.sh
+/*.png
+/*.txt
+/amiga/RemoteKIT
+/amiga/inputtest
+/amiga/e2etest
+e2e.bin
+RemoteKIT.map
+RemoteKIT.dis
+__pycache__/
+/app/out/
