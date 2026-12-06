@@ -3,7 +3,7 @@
 RemoteKIT was inspired by amigent by Andreas Wendorf (Akustikrausch), which does much more:
 https://github.com/akustikrausch/amigent
 
-RemoteKIT, on the other hand, does one job, and does it best: full colour, full speed, full control, no AI.
+RemoteKIT, on the other hand, does one job, and does it best: full colour, full speed, full control, no AI features.
 
 I made it because the flat cable on my PiStorm broke, and my Amiga lost its HDMI output. I needed another
 way to reach it. This is the result. You may find it useful too, for example when:
