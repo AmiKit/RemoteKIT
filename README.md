@@ -1,4 +1,4 @@
-<h1><img src="app/icon128.png" width="128" height="88" alt=""><br>RemoteKIT<br><sub>See and control your Amiga from Windows, macOS or Linux over the network.</sub></h1>
+<h1><img src="images/icon128.png" width="128" height="88" alt=""><br>RemoteKIT<br><sub>See and control your Amiga from Windows, macOS or Linux over the network.</sub></h1>
 
 RemoteKIT was inspired by amigent by Andreas Wendorf (Akustikrausch), which does much more:
 https://github.com/akustikrausch/amigent
@@ -15,6 +15,21 @@ way to reach it. This is the result. You may find it useful too, for example whe
 
 So I'm sharing it.
 
+<p align="center"><img src="images/connect.png" alt="Start window with an Amiga found on the local network"></p>
+
+![RemoteKIT window showing an Amiga Workbench in 1920x1080](images/remotekit.png)
+
+## Download
+
+**[RemoteKIT.zip](https://github.com/AmiKit/RemoteKIT/releases/latest)**
+
+Unpack it (on the Amiga with UnZip). It holds a folder for each system.
+
+> [!WARNING]
+> **RemoteKIT HAS NO PASSWORD AND NO ENCRYPTION!** Anyone who can reach its port can see and control the Amiga.
+> Use it only on your home network and never open the port to the internet; from outside, go through a VPN.
+> To let only one computer connect, see [Allow only your computer](#allow-only-your-computer)
+
 ## Features
 
 - **FAST!** Sends only the parts of the Amiga screen that changed, compressed.
@@ -28,15 +43,7 @@ So I'm sharing it.
   The wheel scrolls (NewMouse).
 - **KEYBOARD FULLY SUPPORTED.** Your computer's keyboard types on the Amiga. Windows or Cmd keys work as Amiga
   keys.
-- **SMALL BINARY.** Takes 42 KB on the Amiga and one file on your computer, no installation.
-
-<p align="center"><img src="app/screenshots/connect.png" alt="Start window with an Amiga found on the local network"></p>
-
-![RemoteKIT window showing an Amiga Workbench in 1920x1080](app/screenshots/remotekit.png)
-
-## Download
-
-Download [RemoteKIT.zip](https://github.com/AmiKit/RemoteKIT/releases/latest) and unpack it (on the Amiga with UnZip). It holds a folder for each system.
+- **SMALL BINARY.** Takes 40 KB on the Amiga and one file on your computer, no installation.
 
 ## What you need
 
@@ -46,8 +53,7 @@ Download [RemoteKIT.zip](https://github.com/AmiKit/RemoteKIT/releases/latest) an
 - macOS 10.13 or newer, Apple silicon or Intel.
 - Linux on x86-64 with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or later) and the SDL2,
   FreeType and fontconfig libraries. On Debian and Ubuntu: `sudo apt install libsdl2-2.0-0 libfreetype6 libfontconfig1`
-- RemoteKIT has no password and no encryption: anyone who can reach its port can see and control the Amiga.
-  Use it on your home network. Do not open the port to the internet; from outside, go through a VPN.
+- Raspberry Pi with the 64-bit Raspberry Pi OS (Bookworm or newer) and the same libraries as Linux.
 
 ## On the Amiga
 
@@ -62,6 +68,25 @@ Download [RemoteKIT.zip](https://github.com/AmiKit/RemoteKIT/releases/latest) an
 
 To stop it, type `RemoteKIT` again. For another port, stop it first, then type `RemoteKIT PORT 6911 LOOP`
 (the default port is 6910). With LOOP, RemoteKIT keeps trying when the port is busy.
+
+### Allow only your computer
+
+To let only one computer connect, start RemoteKIT with the address of that computer, for example:
+
+    RemoteKIT FROM 192.168.0.10 LOOP
+
+To find the address, type `ipconfig` on Windows or `ip addr` on Linux; on a Mac, look in the Network settings.
+If there are more, take the one that begins like the address of your Amiga.
+
+Connections from any other address are closed at once. If RemoteKIT is already running, stop it first.
+To start it this way with every boot, replace the RemoteKIT line in `S:User-Startup` with:
+
+    C:RemoteKIT >NIL: FROM 192.168.0.10 LOOP
+
+The Amiga is then not listed in the Local network tab; add its address in the Internet tab. If your computer
+gets a new address, use the new one after FROM, or you will not be able to connect.
+
+To stop it, type `RemoteKIT FROM 192.168.0.10`. `RemoteKIT` alone does not stop a copy started with FROM.
 
 ## On Windows
 
@@ -79,9 +104,9 @@ You can also start it with an address, and a port if needed:
 Move `macOS/RemoteKIT` to Applications and start it. The first time, macOS asks whether RemoteKIT may find
 devices on your local network: click Allow, or the Local network tab stays empty.
 
-## On Linux
+## On Linux and Raspberry Pi
 
-Start `Linux/RemoteKIT`, with an address and port if you like:
+Start `Linux/RemoteKIT` or `RaspberryPi/RemoteKIT`, with an address and port if you like:
 
     ./RemoteKIT
     ./RemoteKIT 192.168.0.225:6911
@@ -89,7 +114,7 @@ Start `Linux/RemoteKIT`, with an address and port if you like:
 ## In the window
 
 | Windows, Linux | Mac | What it does |
-|---|---|---|
+|:---:|:---:|:---:|
 | F11 | Ctrl+Cmd+F | full screen on and off |
 | F12 | F12 | hide or show the bar |
 | Ctrl+F12 | Ctrl+F12 | quit |
@@ -111,12 +136,12 @@ your monitor are shown.
 
 ## Build from source
 
-- Amiga: `sh amiga/build.sh` with Bebbo's amiga-gcc in /opt/amiga; its tests run under vamos from amitools.
-- Linux: `sh app/build.sh` with gcc and the SDL2, zlib, FreeType and fontconfig development packages.
-- Windows: `sh app/win.sh` in WSL with MinGW-w64, SDL2 for MinGW and zlib for MinGW.
-- macOS: `sh app/mac.sh` with the Xcode command line tools and SDL2.framework.
+- Amiga: `sh source/amiga/build.sh` with Bebbo's amiga-gcc in /opt/amiga; its tests run under vamos from amitools.
+- Linux: `sh source/app/build.sh` with gcc and the SDL2, zlib, FreeType and fontconfig development packages.
+- Windows: `sh source/app/win.sh` in WSL with MinGW-w64, SDL2 for MinGW and zlib for MinGW.
+- macOS: `sh source/app/mac.sh` with the Xcode command line tools and SDL2.framework.
 
-The first lines of each script list what it needs. Run `amiga/build.sh` first: the app tests use its output.
+The first lines of each script list what it needs. Run `source/amiga/build.sh` first: the app tests use its output.
 
 ## Credits & Licence
 
@@ -125,7 +150,13 @@ AmiKit - Modern Retro Amiga Experience, https://amikit.amiga.sk
 
 Special thanks to Philipp Lonke for beta testing.
 
-The Amiga program uses zlib by Jean-loup Gailly and Mark Adler (zlib licence, see [amiga/zlib/LICENSE](amiga/zlib/LICENSE)).
+The Amiga program uses zlib by Jean-loup Gailly and Mark Adler (zlib licence, see [source/amiga/zlib/LICENSE](source/amiga/zlib/LICENSE)).
 The apps for Windows and macOS include SDL2 (zlib licence), https://www.libsdl.org
 
-RemoteKIT is free software under the GNU General Public License version 3, see [LICENSE](LICENSE).
+RemoteKIT is free software under the GNU General Public License version 3, see [LICENSE](LICENSE)
+
+## Disclaimer
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. YOU USE IT AT YOUR OWN RISK. THE AUTHOR IS NOT LIABLE FOR ANY
+DAMAGE OR LOSS OF DATA THAT ITS USE MAY CAUSE.
